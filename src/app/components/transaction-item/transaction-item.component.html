@@ -1,0 +1,39 @@
+<ion-item class="tx-item ion-activatable" button detail="false" (click)="onOpen()">
+  <ion-ripple-effect></ion-ripple-effect>
+
+  <!-- Left: Avatar/Icon + optional flag -->
+  <div class="left">
+    <ion-avatar class="kind">
+      <!-- you can swap this to another icon set or img -->
+      <ion-icon [name]="tx.icon || (isCredit ? 'arrow-down-circle' : 'arrow-up-circle')"></ion-icon>
+    </ion-avatar>
+
+    <img *ngIf="getFlagSrc()" class="flag" [src]="getFlagSrc()" [alt]="tx.countryCode" />
+  </div>
+
+  <!-- Middle: Title, subtitle, date + status chip -->
+  <ion-label class="mid">
+    <div class="row1">
+      <div class="title">{{ tx.title }}</div>
+      <div class="amount" [class.credit]="isCredit" [class.debit]="!isCredit">
+        <span class="prefix">{{ amountPrefix }}</span>{{ formatAmount(tx.amount, tx.currency) }}
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="subtitle" *ngIf="tx.subtitle">{{ tx.subtitle }}</div>
+      <div class="meta">
+        <span class="date">{{ (tx.date | date:'mediumDate') }}</span>
+        <span class="chip" [class.pending]="isPending" [class.failed]="isFailed">
+          {{ getStatusLabel() }}
+        </span>
+      </div>
+    </div>
+
+    <div class="fx" *ngIf="tx.fx">
+      1 {{ tx.fx.baseCurrency }} ≈ {{ tx.fx.rate | number:'1.0-4' }} {{ tx.currency }}
+    </div>
+  </ion-label>
+
+  <ion-ripple-effect></ion-ripple-effect>
+</ion-item>

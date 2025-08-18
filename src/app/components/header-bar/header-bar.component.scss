@@ -1,0 +1,96 @@
+:host {
+    display: block;
+  }
+  
+  /* Kill borders/shadows everywhere */
+  ion-header.no-border,
+  .header-bar {
+    --border-color: transparent !important;
+    --border-width: 0 !important;
+    box-shadow: none !important;
+    border-bottom: 0 !important;
+  }
+  
+  /* Spacious, borderless toolbar */
+  .header-bar {
+    --background: #ffffff;
+    --color: #111827;
+    --min-height: 72px;            /* taller header */
+    --padding-start: 16px;         /* Ionic vars (iOS/MD) */
+    --padding-end: 0px 16px;
+    padding-inline: 0px 16px;          /* extra safety */
+  }
+  
+  .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  /* Left cluster */
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0; /* allow truncation */
+  }
+  
+  /* Avatar – borderless, bigger tap target */
+  .avatar {
+    appearance: none; border: 0; background: transparent;
+    width: 48px; height: 48px;    /* bigger */
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid; place-items: center;
+  
+    img { width: 100%; height: 100%; object-fit: cover; }
+    span {
+      width: 100%; height: 100%;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px;
+      color: #0a64ff; background: #eef4ff;
+    }
+  }
+  
+  /* Name block – borderless & roomy */
+  .name-block {
+    appearance: none; border: 0; background: transparent;
+    text-align: left; padding: 6px 0; /* more breathing room */
+    display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer;
+  
+    .name {
+      font-size: 18px;             /* larger */
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.1;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 220px;            /* prevents overlap on small devices */
+    }
+    .subtitle {
+      font-size: 12px; color: #6b7280;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
+  
+  /* Notification – pure, borderless circle target */
+  .notif-btn {
+    position: relative;
+    appearance: none; border: 0; background: transparent;
+    width: 44px; height: 44px;     /* generous tap area */
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: #111827; cursor: pointer;
+  
+    .badge {
+      position: absolute; top: -2px; right: -2px;
+      background: #ef4444; color: #fff;
+      font-size: 10px; line-height: 1;
+      padding: 3px 6px; border-radius: 999px; min-width: 18px; text-align: center;
+      border: 2px solid #fff;
+    }
+  }
+  
+  /* Optional hover feedback (web only) */
+  .avatar:hover, .name-block:hover, .notif-btn:hover { filter: brightness(.98); }
+  

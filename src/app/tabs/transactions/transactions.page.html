@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Transactions</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Search + Filter button -->
+  <div class="search-row ion-padding">
+    <ion-searchbar
+      class="search"
+      [formControl]="qCtrl"
+      placeholder="Search by text or reference"
+      show-clear-button="focus">
+    </ion-searchbar>
+
+    <ion-button class="filter-btn" fill="outline" (click)="openFilters()">
+      <ion-icon name="filter-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+      <ion-badge *ngIf="hasActiveFilters" class="dot" color="primary"></ion-badge>
+    </ion-button>
+  </div>
+
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- List -->
+  <ion-list lines="none">
+    <ng-container *ngIf="filteredTx.length; else empty">
+      <app-transaction-item
+        *ngFor="let t of filteredTx"
+        [tx]="t"
+        (open)="openTx($event)">
+      </app-transaction-item>
+    </ng-container>
+  </ion-list>
+
+  <!-- Empty state -->
+  <ng-template #empty>
+    <div class="empty">
+      <div class="icon">🧐</div>
+      <div class="title">No transactions</div>
+      <div class="sub">Try changing your search or filters.</div>
+    </div>
+  </ng-template>
+</ion-content>

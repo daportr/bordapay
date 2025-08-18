@@ -1,0 +1,102 @@
+ion-list { background: transparent; }
+
+/* Swiper wrapper */
+.cards-wrap {
+  padding: 12px 0 4px;
+}
+
+/* Swiper element */
+.cards-swiper {
+  width: 100%;
+  padding: 0 12px;
+}
+
+/* Card visual */
+.card-visual {
+  height: 190px;
+  border-radius: 18px;
+  padding: 16px;
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .top .brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+    opacity: .95;
+  }
+
+  .status {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    &.frozen { background: rgba(0,0,0,.22); }
+  }
+
+  .label {
+    font-size: 13px;
+    opacity: .9;
+  }
+
+  .number {
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+
+  .bottom .holder { font-weight: 700; }
+  .bottom .balance { font-weight: 800; font-size: 16px; }
+}
+
+/* Manage actions grid */
+.manage {
+  padding-top: 6px;
+
+  .act {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    color: #111827;
+
+    ion-icon { font-size: 22px; }
+    span { font-size: 11px; font-weight: 600; text-align: center; }
+  }
+}
+
+/* Section header */
+.section .section-head {
+  padding: 6px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 { font-size: 16px; font-weight: 700; color: #111827; }
+}
+
+/* Empty state */
+.empty {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  text-align: center;
+  color: #6b7280;
+
+  .icon { font-size: 36px; margin-bottom: 8px; }
+  .title { color: #111827; font-weight: 700; margin-bottom: 4px; }
+  .sub { font-size: 13px; }
+}

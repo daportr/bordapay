@@ -1,0 +1,13 @@
+<ion-item lines="full">
+    <ion-avatar slot="start" [style.background]="iconBg">
+      <ion-icon [name]="icon" style="font-size:20px;color:#fff;margin:auto;"></ion-icon>
+    </ion-avatar>
+    <ion-label>
+      <h3>{{ tx.title }}</h3>
+      <p>{{ tx.subtitle }}</p>
+    </ion-label>
+    <div slot="end" [ngClass]="{debit: tx.amount<0, credit: tx.amount>0}">
+      {{ tx.amount | currency:tx.currency:'symbol-narrow' }}
+    </div>
+  </ion-item>
+  

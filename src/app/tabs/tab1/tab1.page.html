@@ -1,0 +1,113 @@
+<!-- tab1.page.html -->
+<ion-header>
+
+<app-header-bar
+  [name]="userName"
+  [subtitle]="headerSubtitle"
+  [avatarSrc]="avatarSrc"
+  [notificationCount]="7"
+  (avatarClick)="onAvatar()"
+  (nameClick)="onName()" 
+  (notifClick)="onNotif()">
+</app-header-bar>
+</ion-header>
+
+
+
+<ion-content [fullscreen]="true">
+  <!-- Wallet balance card -->
+  <ion-card class="wallet-card">
+    <ion-card-content>
+      <div class="label">Wallet Balance</div>
+      <div class="amount">{{ balance | currency: baseCurrency:'symbol-narrow' }}</div>
+
+      <div class="fx-chip">
+        <img src="assets/flags/africa/rw.svg" alt="flag" />
+        <span>1 {{ baseCurrency }} = {{ fxRate | number:'1.2-2' }} {{ localCurrency }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Primary actions -->
+  <div class="actions ion-padding">
+    <div class="fund-send-row">
+      <ion-button expand="block" fill="outline" class="action-btn" (click)="fundWallet()">
+        <ion-icon name="download-outline" slot="start"></ion-icon>
+        Fund Wallet
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="action-btn" (click)="sendMoney()">
+        <ion-icon name="send-outline" slot="start"></ion-icon>
+        Send Money
+      </ion-button>
+    </div>
+    <div class="action-row">
+      <ion-button expand="block" fill="outline" class="action-btn full-width" (click)="scanQR()">
+        <ion-icon name="qr-code-outline" slot="start"></ion-icon>
+        Pay with BordaPay
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Four quick actions -->
+  <div class="grid ion-padding">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <button class="quick" (click)="nav('bills')">
+            <ion-icon name="flash-outline"></ion-icon>
+            <span>Pay Bills</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="quick" (click)="nav('airtime')">
+            <ion-icon name="phone-portrait-outline"></ion-icon>
+            <span>Airtime</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="quick" (click)="nav('cards')">
+            <ion-icon name="card-outline"></ion-icon>
+            <span>Cards</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="quick" (click)="nav('rates')">
+            <ion-icon name="trending-up-outline"></ion-icon>
+            <span>Rates</span>
+          </button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Recent transactions -->
+  <div class="section ion-padding">
+    <div class="section-head">
+      <h2>Recent transactions</h2>
+      <ion-button fill="clear" size="small" (click)="nav('transactions')">See all</ion-button>
+    </div>
+
+    <ng-container *ngIf="loading; else txList">
+      <ion-list>
+        <ion-item *ngFor="let s of [1,2,3,4]" class="skeleton">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-lines">
+            <div class="line long"></div>
+            <div class="line short"></div>
+          </div>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+
+    <ng-template #txList>
+      <ion-list lines="none">
+        <app-transaction-item
+          *ngFor="let t of txs"
+          [tx]="t"
+          (open)="openTx($event)">
+        </app-transaction-item>
+      </ion-list>
+    </ng-template>
+  </div>
+</ion-content>

@@ -1,0 +1,20 @@
+.filters-list .input {
+    --border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  
+  /* Keep the underlying <ion-datetime> elements off-screen */
+  .hidden-datetimes {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  
+  /* Footer buttons */
+  .footer-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  

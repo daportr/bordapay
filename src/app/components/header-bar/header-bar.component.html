@@ -1,0 +1,32 @@
+<ion-header class="no-border">
+  <ion-toolbar class="header-bar" mode="ios">
+    <div class="wrap">
+      <!-- Left: avatar + name -->
+      <div class="left">
+        <button class="avatar" (click)="avatarClick.emit()" aria-label="Profile">
+          <ng-container *ngIf="avatarSrc; else initialsTpl">
+            <img [src]="avatarSrc" alt="avatar" />
+          </ng-container>
+          <ng-template #initialsTpl>
+            <span>{{ initials }}</span>
+          </ng-template>
+        </button>
+
+        <button class="name-block" (click)="nameClick.emit()" aria-label="Open profile">
+          <div class="name">{{ name }}</div>
+          <div class="subtitle" *ngIf="subtitle">{{ subtitle }}</div>
+        </button>
+      </div>
+
+      <!-- Right: notifications -->
+      <button class="notif-btn" (click)="notifClick.emit()" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 2a6 6 0 0 0-6 6v3.382l-.894 1.789A1 1 0 0 0 6 15h12a1 1 0 0 0 .894-1.829L18 11.382V8a6 6 0 0 0-6-6zM9 18a3 3 0 0 0 6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="badge" *ngIf="notificationCount > 0">
+          {{ notificationCount > 99 ? '99+' : notificationCount }}
+        </span>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-header>

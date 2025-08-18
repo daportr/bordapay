@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cards</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Swipeable cards -->
+  <div class="cards-wrap">
+    <swiper-container
+      #swiperRef
+      class="cards-swiper"
+      slides-per-view="1.1"
+      centered-slides="true"
+      space-between="12"
+      (slidechange)="onSlideChange($event)"
+    >
+      <swiper-slide *ngFor="let c of cards; let i = index">
+        <div
+          class="card-visual"
+          [style.background]="'linear-gradient(160deg,' + c.gradient[0] + ',' + c.gradient[1] + ')'"
+        >
+          <div class="row top">
+            <div class="brand">{{ c.brand }}</div>
+            <div class="status" [class.frozen]="c.status==='frozen'">
+              {{ c.status | titlecase }}
+            </div>
+          </div>
+
+          <div class="label">{{ c.label }}</div>
+
+          <div class="number">•••• •••• •••• {{ c.last4 }}</div>
+
+          <div class="row bottom">
+            <div class="holder">{{ c.holder }}</div>
+            <div class="balance">
+              {{ c.balance | currency: c.currency:'symbol' }}
+            </div>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <!-- Manage card actions -->
+  <div class="manage ion-padding">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <button class="act" (click)="toggleFreeze()">
+            <ion-icon name="snow-outline"></ion-icon>
+            <span>{{ activeCard.status === 'frozen' ? 'Unfreeze' : 'Freeze' }}</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="act" (click)="showPIN()">
+            <ion-icon name="key-outline"></ion-icon>
+            <span>Show PIN</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="act" (click)="setLimits()">
+            <ion-icon name="speedometer-outline"></ion-icon>
+            <span>Set Limits</span>
+          </button>
+        </ion-col>
+        <ion-col size="3">
+          <button class="act" (click)="replaceCard()">
+            <ion-icon name="swap-horizontal-outline"></ion-icon>
+            <span>Replace</span>
+          </button>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="3">
+          <button class="act" (click)="addCard()">
+            <ion-icon name="add-circle-outline"></ion-icon>
+            <span>Add Card</span>
+          </button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Transactions for active card -->
+  <div class="section ion-padding">
+    <div class="section-head">
+      <h2>Card transactions</h2>
+    </div>
+
+    <ion-list lines="none">
+      <ng-container *ngIf="filteredTx.length; else empty">
+        <app-transaction-item
+          *ngFor="let t of filteredTx"
+          [tx]="t"
+          (open)="openTx($event)">
+        </app-transaction-item>
+      </ng-container>
+    </ion-list>
+
+    <ng-template #empty>
+      <div class="empty">
+        <div class="icon">💳</div>
+        <div class="title">No activity on this card yet</div>
+        <div class="sub">Make a purchase to see transactions here.</div>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>

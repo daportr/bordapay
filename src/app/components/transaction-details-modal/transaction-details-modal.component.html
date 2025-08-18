@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Transaction Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding receipt">
+  <div class="receipt-card">
+    <div class="amount" [class.credit]="tx.direction==='credit'" [class.debit]="tx.direction==='debit'">
+      {{ tx.direction==='credit' ? '+' : '-' }}
+      {{ tx.amount | currency: tx.currency:'symbol' }}
+    </div>
+
+    <div class="title">{{ tx.title }}</div>
+    <div class="subtitle" *ngIf="tx.subtitle">{{ tx.subtitle }}</div>
+
+    <div class="row">
+      <span>Status</span>
+      <ion-badge [color]="tx.status==='success' ? 'success' : (tx.status==='pending' ? 'warning' : 'danger')">
+        {{ tx.status | titlecase }}
+      </ion-badge>
+    </div>
+
+    <div class="row">
+      <span>Date</span>
+      <span>{{ tx.date | date:'medium' }}</span>
+    </div>
+
+    <div class="row" *ngIf="tx.countryCode">
+      <span>Country</span>
+      <span class="flag">
+        <img [src]="'assets/flags/africa/' + tx.countryCode + '.svg'" [alt]="tx.countryCode">
+      </span>
+    </div>
+
+    <div class="row" *ngIf="tx.fx">
+      <span>FX</span>
+      <span>1 {{ tx.fx.baseCurrency }} ≈ {{ tx.fx.rate | number:'1.0-4' }} {{ tx.currency }}</span>
+    </div>
+
+    <div class="row">
+      <span>Reference</span>
+      <span class="mono">{{ tx.id }}</span>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-padding">
+  <div class="actions">
+    <ion-button expand="block" fill="outline" (click)="shareReceipt()">
+      <ion-icon name="share-social-outline" slot="start"></ion-icon>
+      Share receipt
+    </ion-button>
+    <ion-button expand="block" fill="outline" (click)="copyRef()">
+      <ion-icon name="copy-outline" slot="start"></ion-icon>
+      Copy reference
+    </ion-button>
+    <ion-button expand="block" color="medium" (click)="raiseDispute()">
+      <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+      Raise dispute
+    </ion-button>
+  </div>
+</ion-footer>

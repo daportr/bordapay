@@ -9,18 +9,18 @@ export const routes: Routes = [
       {
         path: 'tab1',
         loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
+          import('./tab1/tab1.page').then((m) => m.Tab1Page),
       },
       {
-        path: 'tab2',
+        path: 'transactions',
         loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
+          import('./transactions/transactions.page').then((m) => m.TransactionsPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () =>
-          import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'cards',
+        loadComponent: () => import('./card/card.page').then(m => m.CardPage),
       },
+      
       {
         path: '',
         redirectTo: '/tabs/tab1',
@@ -32,5 +32,17 @@ export const routes: Routes = [
     path: '',
     redirectTo: '/tabs/tab1',
     pathMatch: 'full',
+  },
+  {
+    path: 'more',
+    loadComponent: () => import('./more/more.page').then( m => m.MorePage)
+  },
+  {
+    path: 'transactions',
+    loadComponent: () => import('./transactions/transactions.page').then( m => m.TransactionsPage)
+  },
+  {
+    path: 'card',
+    loadComponent: () => import('./card/card.page').then( m => m.CardPage)
   },
 ];

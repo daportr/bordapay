@@ -1,2 +1,15 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+:root {
+    --ion-color-primary: #0a64ff; /* deep blue */
+    --ion-color-primary-rgb: 10,100,255;
+    --ion-color-primary-contrast: #ffffff;
+  
+    --ion-background-color: #ffffff;
+    --ion-text-color: #0d1b2a;
+  
+    /* Card + subtle shadows */
+    --bordapay-card-radius: 18px;
+    --bordapay-card-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  

@@ -1,0 +1,32 @@
+.receipt {
+    .receipt-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  
+      .amount {
+        font-size: 28px; font-weight: 800; margin-bottom: 8px;
+        &.credit { color: #10B981; }
+        &.debit { color: #EF4444; }
+      }
+      .title { font-weight: 700; color: #111827; margin-bottom: 2px; }
+      .subtitle { color: #6B7280; font-size: 13px; margin-bottom: 12px; }
+  
+      .row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 0; border-bottom: 1px dashed #eee;
+        &:last-child { border-bottom: 0; }
+        span:first-child { color: #6B7280; font-size: 13px; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .flag img { width: 20px; height: 14px; border-radius: 2px; }
+      }
+    }
+  }
+  
+  ion-footer .actions {
+    display: grid;
+    gap: 10px;
+  }
+  
