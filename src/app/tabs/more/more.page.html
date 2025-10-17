@@ -1,13 +1,48 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>more</ion-title>
+    <ion-title>More</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">more</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Profile card (quick glance) -->
+  <ion-card class="profile-card ion-margin">
+    <ion-card-content>
+      <div class="row">
+        <div class="avatar">
+          <img [src]="avatarSrc" alt="avatar" />
+        </div>
+        <div class="info">
+          <div class="name">Akintunde</div>
+          <div class="email">akin@example.com</div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Menu -->
+  <ion-list lines="none" class="more-list ion-margin">
+    <ion-item
+      class="more-item"
+      button
+      *ngFor="let it of items"
+      (click)="it.action()"
+    >
+      <div class="icon">
+        <ion-icon [name]="it.icon"></ion-icon>
+      </div>
+      <ion-label>{{ it.label }}</ion-label>
+
+      <!-- Right-side value preview for Language -->
+      <div class="lang-preview" *ngIf="it.label === 'Language'">
+        <img [src]="'assets/flags/africa/' + currentLanguage.flag + '.svg'" [alt]="currentLanguage.code" />
+        <span>{{ currentLanguage.name }}</span>
+      </div>
+
+      <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+    </ion-item>
+  </ion-list>
+<div class="version">BordaPay v1.0.1 • © {{ currentYear }}</div>
+
 </ion-content>
+

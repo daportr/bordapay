@@ -1,0 +1,24 @@
+.lock {
+  --background: linear-gradient(180deg, #f8fbff, #ffffff);
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  width: min(440px, calc(100% - 32px));
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(16,24,40,.08);
+  padding: 20px;
+
+  .logo { display: grid; place-items: center; margin-bottom: 6px; img { height: 36px; } }
+  h2 { text-align: center; margin: 6px 0; font-weight: 800; color: #111827; }
+  .sub { text-align: center; color: #6b7280; margin: 0 0 10px; }
+
+  .bio { --border-radius: 14px; margin-top: 8px; }
+  .sep { text-align: center; color: #9aa3af; font-size: 12px; margin: 8px 0; }
+
+  .input { --border-radius: 12px; margin-bottom: 10px; }
+  ion-button { --border-radius: 14px; }
+}

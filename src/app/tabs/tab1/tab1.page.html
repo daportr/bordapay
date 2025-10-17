@@ -1,113 +1,165 @@
-<!-- tab1.page.html -->
-<ion-header>
+<ion-content [fullscreen]="true" class="home">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content pullingText="Pull to refresh"></ion-refresher-content>
+  </ion-refresher>
 
-<app-header-bar
-  [name]="userName"
-  [subtitle]="headerSubtitle"
-  [avatarSrc]="avatarSrc"
-  [notificationCount]="7"
-  (avatarClick)="onAvatar()"
-  (nameClick)="onName()" 
-  (notifClick)="onNotif()">
-</app-header-bar>
-</ion-header>
+  <!-- HERO / HEADER -->
+  <div class="hero">
+    <div class="bg-decor">
+      <span class="dot d1"></span>
+      <span class="dot d2"></span>
+      <span class="dot d3"></span>
+    </div>
 
-
-
-<ion-content [fullscreen]="true">
-  <!-- Wallet balance card -->
-  <ion-card class="wallet-card">
-    <ion-card-content>
-      <div class="label">Wallet Balance</div>
-      <div class="amount">{{ balance | currency: baseCurrency:'symbol-narrow' }}</div>
-
-      <div class="fx-chip">
-        <img src="assets/flags/africa/rw.svg" alt="flag" />
-        <span>1 {{ baseCurrency }} = {{ fxRate | number:'1.2-2' }} {{ localCurrency }}</span>
+    <div class="topbar">
+      <div class="left">
+        <img [src]="avatarSrc" alt="avatar" class="avatar" />
+        <div class="hello">Hi, {{ userName }}!</div>
       </div>
-    </ion-card-content>
-  </ion-card>
-
-  <!-- Primary actions -->
-  <div class="actions ion-padding">
-    <div class="fund-send-row">
-      <ion-button expand="block" fill="outline" class="action-btn" (click)="fundWallet()">
-        <ion-icon name="download-outline" slot="start"></ion-icon>
-        Fund Wallet
-      </ion-button>
-
-      <ion-button expand="block" fill="outline" class="action-btn" (click)="sendMoney()">
-        <ion-icon name="send-outline" slot="start"></ion-icon>
-        Send Money
-      </ion-button>
-    </div>
-    <div class="action-row">
-      <ion-button expand="block" fill="outline" class="action-btn full-width" (click)="scanQR()">
-        <ion-icon name="qr-code-outline" slot="start"></ion-icon>
-        Pay with BordaPay
-      </ion-button>
-    </div>
-  </div>
-
-  <!-- Four quick actions -->
-  <div class="grid ion-padding">
-    <ion-grid>
-      <ion-row>
-        <ion-col size="3">
-          <button class="quick" (click)="nav('bills')">
-            <ion-icon name="flash-outline"></ion-icon>
-            <span>Pay Bills</span>
-          </button>
-        </ion-col>
-        <ion-col size="3">
-          <button class="quick" (click)="nav('airtime')">
-            <ion-icon name="phone-portrait-outline"></ion-icon>
-            <span>Airtime</span>
-          </button>
-        </ion-col>
-        <ion-col size="3">
-          <button class="quick" (click)="nav('cards')">
-            <ion-icon name="card-outline"></ion-icon>
-            <span>Cards</span>
-          </button>
-        </ion-col>
-        <ion-col size="3">
-          <button class="quick" (click)="nav('rates')">
-            <ion-icon name="trending-up-outline"></ion-icon>
-            <span>Rates</span>
-          </button>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </div>
-
-  <!-- Recent transactions -->
-  <div class="section ion-padding">
-    <div class="section-head">
-      <h2>Recent transactions</h2>
-      <ion-button fill="clear" size="small" (click)="nav('transactions')">See all</ion-button>
+      <div class="right">
+        <ion-button fill="clear" size="small">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" size="small">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
+      </div>
     </div>
 
-    <ng-container *ngIf="loading; else txList">
-      <ion-list>
-        <ion-item *ngFor="let s of [1,2,3,4]" class="skeleton">
-          <div class="skeleton-avatar"></div>
-          <div class="skeleton-lines">
-            <div class="line long"></div>
-            <div class="line short"></div>
+    <div class="balance">
+      <div class="label">Wallet Balance</div>
+      <div class="amount">{{ balance | currency: baseCurrency:'symbol' }}</div>
+
+      <div class="hero-actions">
+        <ion-button class="pill" fill="solid" color="light" expand="block" (click)="sendMoney()">
+          <ion-icon slot="start" name="send-outline"></ion-icon>
+          Send Money
+        </ion-button>
+
+        <ion-button class="pill" fill="solid" color="light" expand="block" (click)="addMoney()">
+          <ion-icon slot="start" name="download-outline"></ion-icon>
+          Add Money
+        </ion-button>
+
+      </div>
+
+      <!-- Rates widget -->
+      <div class="rates-card">
+        <!-- LEFT: label, rate, time -->
+        <div class="col left">
+          <div class="title">Rates</div>
+          <div class="pair">
+            1 {{ baseCurrency }} = {{ fxRate || '—' }} {{ compareCurrency }}
           </div>
-        </ion-item>
-      </ion-list>
-    </ng-container>
+          <div class="time" *ngIf="fxUpdatedAt as t">
+            {{ t | date:'MMM d, y' }} • {{ t | date:'shortTime' }}
+          </div>
+        </div>
 
-    <ng-template #txList>
-      <ion-list lines="none">
-        <app-transaction-item
-          *ngFor="let t of txs"
-          [tx]="t"
-          (open)="openTx($event)">
-        </app-transaction-item>
-      </ion-list>
-    </ng-template>
+        <!-- RIGHT: label, select -->
+        <div class="col right">
+          <div class="title">Compare rates</div>
+          <!-- <img class="flag" [src]="flagSrc(compareCurrency)" [alt]="compareCurrency" /> -->
+          <!-- Trigger button shows current flag + code -->
+          <button class="cmp-trigger" id="cmp-trigger">
+            <img class="flag" [src]="flagSrc(flagForCode(compareCurrency))" [alt]="compareCurrency" />
+            <span>{{ compareCurrency }}</span>
+          </button>
+
+          <!-- Popover with full list -->
+          <ion-popover trigger="cmp-trigger" triggerAction="click" #cmpPopover (didDismiss)="resetCurrencySearch()">
+            <ng-template>
+              <ion-content class="cmp-popover">
+                <!-- Search -->
+                <ion-searchbar class="cmp-search" [value]="q" (ionInput)="onCurrencySearch($event)"
+                  placeholder="Search currency or country" [debounce]="120" show-clear-button="focus">
+                </ion-searchbar>
+
+                <!-- Results -->
+                <ion-list lines="none" class="cmp-list">
+                  <ion-item button *ngFor="let c of filteredCurrencyOptions; trackBy: trackByCode"
+                    (click)="selectCompare(c.code); cmpPopover.dismiss()">
+                    <ion-label>
+                      <div class="code">{{ c.code }}</div>
+                      <div class="sub">{{ c.label }}</div>
+                    </ion-label>
+                    <img class="flag rate-flag" [src]="flagSrc(c.flag)" [alt]="c.code" />
+                  </ion-item>
+
+                  <div class="cmp-empty" *ngIf="filteredCurrencyOptions.length === 0">
+                    No matches
+                  </div>
+                </ion-list>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+
+
+
+        </div>
+
+
+
+        <!-- HINT spans full width -->
+
+      </div>
+
+
+    </div>
+    <div class="pull-hint">Tap or pull down to refresh</div>
+  </div>
+  <div class="lower-part">
+    <div class="panel">
+
+
+      <!-- QUICK ACTIONS -->
+      <div class="quick-area">
+        <ion-grid>
+          <ion-row class="qa-row">
+            <ion-col size="3" class="qa">
+              <button (click)="request()">
+                <ion-icon name="arrow-down-circle-outline"></ion-icon>
+              </button>
+              <span>Request</span>
+            </ion-col>
+
+            <ion-col size="3" class="qa">
+              <button (click)="payBills()">
+                <ion-icon name="flash-outline"></ion-icon>
+              </button>
+              <span>Pay Bills</span>
+            </ion-col>
+
+            <ion-col size="3" class="qa">
+              <button (click)="withdraw()">
+                <ion-icon name="business-outline"></ion-icon>
+              </button>
+              <span>Withdraw</span>
+            </ion-col>
+
+            <ion-col size="3" class="qa">
+              <button (click)="more()">
+                <ion-icon name="grid-outline"></ion-icon>
+              </button>
+              <span>More</span>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+
+      <!-- RECENT TRANSACTIONS -->
+      <div class="section">
+        <div class="section-head">
+          <h2>Recent transactions</h2>
+          <ion-button fill="clear" size="small" (click)="seeAllTx()">See all</ion-button>
+        </div>
+
+        <ion-list lines="none">
+          <app-transaction-item *ngFor="let t of txs" [tx]="t" (open)="seeAllTx()">
+          </app-transaction-item>
+        </ion-list>
+      </div>
+    </div>
   </div>
 </ion-content>

@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Language</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="close()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list lines="none" class="lang-list">
+    <ion-item
+      class="lang-item"
+      button
+      *ngFor="let l of languages"
+      (click)="choose(l)"
+      [class.active]="form.controls.lang.value === l.code"
+    >
+      <div class="flag">
+        <img [src]="'assets/flags/africa/' + l.flag + '.svg'" [alt]="l.flag" />
+      </div>
+      <ion-label>{{ l.name }}</ion-label>
+      <ion-radio slot="end" [checked]="form.controls.lang.value === l.code"></ion-radio>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-footer class="ion-padding">
+  <ion-button expand="block" (click)="apply()">Apply</ion-button>
+</ion-footer>

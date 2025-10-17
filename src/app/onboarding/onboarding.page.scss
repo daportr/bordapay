@@ -1,0 +1,247 @@
+:host {
+  --brand: #9F2C00;
+  --brand-press: #7f2400;
+  --text: #111827;
+  --muted: #6b7280;
+  --ring: #ececec;
+}
+
+.borderless { --border-width: 0; --background: #fff; }
+
+.ob { --background: #fff; }
+
+.progress { height: 3px; background:#f2f2f3; border-radius:999px; overflow:hidden; margin-bottom:8px; }
+.bar { height:100%; background: var(--brand); width:0%; }
+
+.steps { color:#9aa3af; font-size:12px; margin-bottom:6px; }
+
+h1 { margin: 10px 0 6px; font-size: 22px; font-weight: 800; color: var(--text); }
+.sub { color:#8b9098; margin:0 0 12px; }
+
+.primary {
+  --background: var(--brand);
+  --background-activated: var(--brand-press);
+  --color: #fff;
+  --border-radius: 16px;
+  --padding-top: 12px; --padding-bottom: 12px;
+}
+
+.input {
+  --border-radius: 12px;
+  --highlight-color-focused: var(--brand);
+  --border-color: #e5e7eb;
+  margin-bottom: 8px;
+  .input-icon { color:#9aa3af; }
+  &.has-error { --highlight-color-focused:#ef4444; --border-color:#fecaca; }
+}
+
+/* country */
+.field { position: relative; }
+.dropdown {
+  margin-top:8px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.08);
+  border: 1px solid #eee;
+  overflow:hidden;
+  .row {
+    display:flex; align-items:center; gap:10px; width:100%;
+    background:#fff; padding:12px 14px; border:0; text-align:left;
+  }
+  .row + .row { border-top:1px solid #f4f4f6; }
+  .flag { width:20px; height:14px; border-radius:2px; }
+}
+.chosen .flag { width:20px; height:14px; margin-right:8px; border-radius:2px; }
+
+/* centered blocks */
+.center { text-align:center; }
+.hero-illus { width: 220px; margin: 18px auto 8px; display:block; }
+
+/* OTP */
+.email-chip { width:60px; height:60px; border-radius:999px; display:grid; place-items:center; margin:6px auto 12px;
+  background:#fff; border:1px solid #ecd9d5; color: var(--brand);
+}
+.addr { margin-top:-6px; margin-bottom:10px; }
+.otp { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; max-width:320px; margin: 8px auto 16px; }
+.otp ion-input {
+  --background:#fff; --border-radius:12px; border:1px solid #e5e7eb;
+  text-align:center; font-size:20px; font-weight:700; height:52px;
+}
+
+/* PIN */
+.pin { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; max-width:280px; margin: 10px auto 0; }
+.pin ion-input { --background:#fff; --border-radius:12px; border:1px solid #e5e7eb; height:52px; text-align:center; }
+
+/* reason list */
+.reason-list { display:grid; gap:10px; margin-top:10px; }
+.reason {
+  display:flex; align-items:center; gap:10px; position:relative;
+  width:100%; padding:14px; border-radius:12px; background:#fff; border:1px solid #ececec;
+  font-weight:600; color:#222;
+}
+.reason .tick { margin-left:auto; opacity:0; }
+.reason.on { border-color:#e3c6bf; box-shadow:0 4px 14px rgba(0,0,0,.05); }
+.reason.on .tick { opacity:1; color:var(--brand); }
+
+/* biometrics row */
+.bio { --inner-padding-end:0; --padding-start:0; border:1px solid #eee; border-radius:12px; margin: 10px 0 16px; }
+
+/* sticky bottom actions */
+.stick { position: sticky; bottom: 10px; background: #fff; padding-top: 10px; }
+.duo { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+.step1 {
+  // display: flex;
+  flex-direction: column;
+  justify-content: center;   /* vertical centering */
+  align-items: center;       /* horizontal centering */
+  text-align: center;
+  height: 80%;              /* take full screen height */
+  padding: 0 24px;
+
+  .hero-illus {
+    max-width: 220px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .sub {
+    margin: 0 0 24px;
+    color: #6b7280;
+    font-size: 15px;
+  }
+
+  ion-button {
+    --border-radius: 14px;
+    font-weight: 600;
+  }
+}
+
+/* Full-width popover content */
+.country-popover {
+  --background: #fff;
+  width: 100vw !important;   /* force screen width */
+  max-width: 100vw !important;
+  height: 100%;              /* optional: make it fill vertically too */
+}
+
+/* Searchbar inside */
+.country-popover ion-searchbar {
+  --box-shadow: none;
+  --background: #f3f4f6;
+  --color: #111827;
+  --placeholder-color: #9ca3af;
+  margin: 8px 12px;
+  border-radius: 12px;
+}
+
+/* Country list */
+.country-popover ion-item {
+  --inner-padding-end: 12px;
+  --padding-start: 12px;
+  border-radius: 8px;
+  margin: 2px 0;
+}
+.country-popover .flag {
+  width: 22px; height: 16px; border-radius: 3px; object-fit: cover;
+}
+ion-popover.country-popover::part(content) {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;      /* full height for a sheet feel */
+  max-height: 100vh !important;
+  border-radius: 0 !important;   /* edge-to-edge */
+}
+
+/* Sticky searchbar container */
+.country-popover .sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+}
+.country-popover ion-searchbar {
+  --box-shadow: none;
+  --background: #f3f4f6;
+  --color: #111827;
+  --placeholder-color: #9ca3af;
+  margin: 10px 12px;
+  border-radius: 12px;
+}
+
+/* List items */
+.country-popover ion-item {
+  --inner-padding-end: 12px;
+  --padding-start: 12px;
+  border-radius: 10px;
+  margin: 2px 8px;
+}
+.country-popover .flag {
+  width: 22px; height: 16px; border-radius: 3px; object-fit: cover;
+}
+
+/* Trigger field (prevent flag from taking full width) */
+.input.combo {
+  --inner-padding-end: 8px;
+  --padding-start: 8px;
+}
+.input.combo .flag {
+  width: 22px; height: 16px; border-radius: 3px; object-fit: cover;
+  flex: 0 0 auto;                /* don't stretch */
+}
+.input.combo ion-label {
+  min-width: 0;                  /* allow text to ellipsize properly */
+}
+
+/* Bottom sheet modal: full width, sticky search, safe-area aware */
+ion-modal.country-sheet::part(content) {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 75vh;                 /* sheet-like height; tweak if you want 100vh */
+  max-height: 90vh;
+  border-radius: 16px 16px 0 0; /* rounded top corners */
+  margin-top: auto;             /* anchor to bottom */
+  overflow: hidden;
+}
+
+.country-sheet .sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.country-sheet ion-searchbar {
+  --box-shadow: none;
+  --background: #f3f4f6;
+  --color: #111827;
+  --placeholder-color: #9ca3af;
+  margin: 10px 12px;
+  border-radius: 12px;
+}
+
+/* List items */
+.country-sheet ion-item {
+  --inner-padding-end: 12px;
+  --padding-start: 12px;
+  border-radius: 10px;
+  margin: 2px 8px;
+}
+.country-sheet .flag {
+  width: 22px; height: 16px; border-radius: 3px; object-fit: cover;
+}
+
+/* Trigger field */
+.input.combo {
+  --inner-padding-end: 8px;
+  --padding-start: 8px;
+}
+.input.combo .flag {
+  width: 22px; height: 16px; border-radius: 3px; object-fit: cover;
+  flex: 0 0 auto;
+}
+.input.combo ion-label { min-width: 0; }
+

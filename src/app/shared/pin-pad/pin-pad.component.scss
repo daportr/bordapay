@@ -1,0 +1,79 @@
+:host {
+  --text: #111827;
+  --muted: #6b7280;
+  --surface: #f7f8fc;
+  --box: #eef1f6;
+  --box-border: #e5e7eb;
+  --key-bg: #ffffff;
+  --key-shadow: 0 2px 8px rgba(0,0,0,.06);
+  --brand: #1f2937; /* dark slate by default; override app-wide */
+}
+
+.pin-screen {
+  --background: #fff;
+  padding: 0 20px 16px;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  min-height: 100%;
+}
+
+/* Header */
+.header {
+  padding: 8px 0 4px;
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: transparent; border: 0; color: var(--brand);
+    font-weight: 600; font-size: 16px;
+  }
+}
+
+/* Top pill dots */
+.pill-dots {
+  display: grid; place-items: center; margin: 8px 0 12px;
+  .dot {
+    display: inline-block;
+    font-size: 18px; margin: 0 4px;
+    color: rgba(31,41,55,.35);
+    &.on { color: rgba(31,41,55,1); }
+  }
+}
+
+/* Title/copy */
+.title { text-align: center; margin: 6px 0 2px; color: var(--text); font-size: 24px; font-weight: 800; }
+.sub   { text-align: center; margin: 0 0 18px; color: var(--muted); }
+
+/* Boxes row */
+.boxes {
+  display: flex; justify-content: center; gap: 14px; margin-bottom: 24px;
+}
+.box {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--box-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  display: grid; place-items: center;
+  .v { font-size: 28px; line-height: 1; color: var(--brand); }
+}
+
+/* Keypad */
+.pad { display: grid; gap: 12px; margin: 8px 0 18px; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.key {
+  height: 60px; border-radius: 14px; border: 0; background: var(--key-bg);
+  box-shadow: var(--key-shadow);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: var(--text);
+}
+.key.ghost { visibility: hidden; } /* just for layout */
+.key.backspace ion-icon { font-size: 22px; }
+
+/* Footer CTA */
+.footer { margin-top: 8px; }
+.cta {
+  --background: var(--brand);
+  --border-radius: 14px;
+  --box-shadow: none;
+}
+.cta[disabled] {
+  --background: #e5e7eb !important;
+  --color: #9ca3af !important;
+}

@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar class="borderless">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/security"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Change PIN</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page ion-padding">
+  <!-- Optional large collapsing title
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Change PIN</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  -->
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <ion-list lines="none" class="group">
+      <ion-list-header>Current</ion-list-header>
+      <app-pin-input
+        formControlName="currentPin"
+        [length]="4"
+        [masked]="true"
+        (completed)="currentPinCtrl.markAsTouched()">
+      </app-pin-input>
+
+      <ion-list-header>New</ion-list-header>
+      <app-pin-input
+        formControlName="newPin"
+        [length]="4"
+        [masked]="true"
+        (completed)="newPinCtrl.markAsTouched()">
+      </app-pin-input>
+
+      <ion-list-header>Confirm new</ion-list-header>
+      <app-pin-input
+        formControlName="confirmPin"
+        [length]="4"
+        [masked]="true"
+        (completed)="confirmPinCtrl.markAsTouched()">
+      </app-pin-input>
+    </ion-list>
+
+    <ion-button expand="block" type="submit" class="primary" [disabled]="loading">
+      {{ loading ? 'Saving…' : 'Save' }}
+    </ion-button>
+  </form>
+</ion-content>

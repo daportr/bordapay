@@ -1,0 +1,213 @@
+<ion-header collapse="fade">
+  <ion-toolbar class="borderless">
+    <ion-buttons slot="start" *ngIf="step>1">
+      <ion-button fill="clear" (click)="back()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title *ngIf="stepTitle">{{ stepTitle }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ob ion-padding">
+  <!-- progress line -->
+  <div class="progress">
+    <div class="bar" [style.width.%]="progressPct"></div>
+  </div>
+
+  <!-- Step indicator -->
+  <div class="steps" *ngIf="maxStep>1">Step {{ step }}/{{ maxStep }}</div>
+
+  <!-- STEP 1 -->
+  <section *ngIf="step===1" class="center step1">
+    <img src="assets/onboarding/wallet-hero.svg" alt="" class="hero-illus" />
+    <h1>Welcome to BordaPay 🎉</h1>
+    <p class="sub">Move money across Africa with transparent rates.</p>
+    <ion-button expand="block" size="large" class="primary" (click)="next()">Get started</ion-button>
+  </section>
+
+
+  <!-- STEP 2: Country -->
+
+  <!-- STEP 2: Country (full-width modal combobox) -->
+  <section *ngIf="step===2">
+    <h1>Choose your country</h1>
+
+    <!-- Single field trigger -->
+    <ion-item fill="outline" class="input combo" button detail="false" (click)="openCountry()">
+      <img *ngIf="chosenCountry" class="flag" [src]="flagSrc(chosenCountry.code)" [alt]="chosenCountry.code"
+        slot="start" />
+      <ion-label class="combo-label">
+        {{ chosenCountry ? (chosenCountry.name + ' (' + chosenCountry.code + ')') : 'Select country' }}
+      </ion-label>
+      <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <!-- Full-width bottom sheet -->
+    <!-- Full-width bottom sheet -->
+    <ion-modal [isOpen]="countryOpen" (didDismiss)="closeCountry()" canDismiss="true" cssClass="country-sheet">
+      <ng-template>
+        <ion-content>
+          <!-- Sticky search -->
+          <div class="sticky" (click)="$event.stopPropagation()">
+            <ion-searchbar [(ngModel)]="countryQuery" (ionInput)="filterCountries()" placeholder="Search country"
+              debounce="80" showCancelButton="never">
+            </ion-searchbar>
+          </div>
+
+          <ion-list lines="none" (click)="$event.stopPropagation()">
+            <ion-item button *ngFor="let c of filteredCountries; trackBy: trackByCode"
+              (click)="pickCountry(c); closeCountry()">
+              <img class="flag" [src]="flagSrc(c.code)" [alt]="c.code" slot="start" />
+              <ion-label>{{ c.name }} ({{ c.code }})</ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+
+
+    <div class="actions stick">
+      <ion-button expand="block" class="primary" [disabled]="!chosenCountry" (click)="next()">
+        Continue
+      </ion-button>
+    </div>
+  </section>
+
+  <!-- STEP 3: Sign up -->
+  <section *ngIf="step===3">
+    <h1>Sign up to BordaPay</h1>
+    <p class="sub">Move Money across Africa</p>
+
+    <form [formGroup]="form" (ngSubmit)="noop()">
+      <ion-item fill="outline" class="input" [class.has-error]="err('fullName')">
+        <ion-icon slot="start" name="person-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="fullName" placeholder="Full name"></ion-input>
+      </ion-item>
+
+      <ion-item fill="outline" class="input" [class.has-error]="err('email')">
+        <ion-icon slot="start" name="mail-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="email" inputmode="email" placeholder="you@email.com"></ion-input>
+      </ion-item>
+
+      <ion-item fill="outline" class="input" [class.has-error]="err('phone')">
+        <ion-icon slot="start" name="call-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="phone" inputmode="tel" placeholder="+234 801 234 5678"></ion-input>
+      </ion-item>
+
+      <ion-item fill="outline" class="input" [class.has-error]="err('password')">
+        <ion-icon slot="start" name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [type]="showPw ? 'text' : 'password'" formControlName="password"
+          placeholder="Enter your password"></ion-input>
+        <ion-button slot="end" fill="clear" type="button" (click)="showPw=!showPw">
+          <ion-icon [name]="showPw ? 'eye-off-outline':'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item lines="none" class="agree">
+        <ion-label>
+          <small>By creating an account, you agree to our
+            <a>Privacy Policy</a> and <a>Electronics Communication Policy</a>.
+          </small>
+        </ion-label>
+      </ion-item>
+    </form>
+
+    <div class="actions stick">
+      <ion-button expand="block" class="primary" [disabled]="form.invalid" (click)="submitSignup()">Sign up</ion-button>
+    </div>
+  </section>
+
+  <!-- STEP 4: Verify email (OTP) -->
+  <section *ngIf="step===4" class="center">
+    <div class="email-chip">
+      <ion-icon name="mail-outline"></ion-icon>
+    </div>
+    <h1>Verify your email</h1>
+    <p class="sub">We have sent a code to your email</p>
+    <p class="addr"><b>{{ maskedEmail }}</b></p>
+
+    <div class="otp">
+      <ion-input #d1 type="tel" maxlength="1" inputmode="numeric" [(ngModel)]="otp[0]"
+        (ionInput)="focusNext(d2,0)"></ion-input>
+      <ion-input #d2 type="tel" maxlength="1" inputmode="numeric" [(ngModel)]="otp[1]"
+        (ionInput)="focusNext(d3,1)"></ion-input>
+      <ion-input #d3 type="tel" maxlength="1" inputmode="numeric" [(ngModel)]="otp[2]"
+        (ionInput)="focusNext(d4,2)"></ion-input>
+      <ion-input #d4 type="tel" maxlength="1" inputmode="numeric" [(ngModel)]="otp[3]"
+        (ionInput)="onOtpChange()"></ion-input>
+    </div>
+
+    <ion-button expand="block" class="primary" [disabled]="!otpFilled" (click)="verifyEmail()">Verify
+      account</ion-button>
+    <div class="resend">Resend code in <b class="time">{{ countdown | number:'2.0-0' }}:00</b></div>
+  </section>
+
+  <!-- STEP 5: Reason -->
+  <section *ngIf="step===5">
+    <h1>Tell us your main reason for using BordaPay?</h1>
+
+    <div class="reason-list">
+      <button class="reason" [class.on]="reason==='daily'" (click)="reason='daily'">
+        <ion-icon name="card-outline"></ion-icon> Manage Daily Transactions
+        <ion-icon name="checkmark-outline" class="tick"></ion-icon>
+      </button>
+      <button class="reason" [class.on]="reason==='bills'" (click)="reason='bills'">
+        <ion-icon name="flash-outline"></ion-icon> Pay Bills and Utilities
+        <ion-icon name="checkmark-outline" class="tick"></ion-icon>
+      </button>
+      <button class="reason" [class.on]="reason==='secure'" (click)="reason='secure'">
+        <ion-icon name="planet-outline"></ion-icon> Travel Pal
+        <ion-icon name="checkmark-outline" class="tick"></ion-icon>
+      </button>
+      <button class="reason" [class.on]="reason==='intl'" (click)="reason='intl'">
+        <ion-icon name="globe-outline"></ion-icon> International Transactions
+        <ion-icon name="checkmark-outline" class="tick"></ion-icon>
+      </button>
+    </div>
+
+    <div class="actions stick duo">
+      <ion-button fill="outline" (click)="skipReason()">Skip</ion-button>
+      <ion-button class="primary" [disabled]="!reason" (click)="next()">Continue</ion-button>
+    </div>
+  </section>
+
+  <!-- STEP 6: Biometrics + create PIN -->
+  <!-- STEP 6: Biometrics only -->
+  <section *ngIf="step===6" class="center">
+    <h1>Enable biometrics</h1>
+    <p class="sub">Use Face ID or fingerprint to log in securely.</p>
+
+    <ion-item lines="none" class="bio">
+      <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+      <ion-label>Enable biometric login</ion-label>
+      <ion-toggle [(ngModel)]="useBiometrics"></ion-toggle>
+    </ion-item>
+
+    <div class="actions stick duo">
+      <ion-button fill="outline" (click)="later()">Skip</ion-button>
+      <ion-button class="primary" (click)="next()">Continue</ion-button>
+    </div>
+  </section>
+
+
+  <!-- STEP 7: Confirm PIN -->
+  <section *ngIf="step===7" class="center">
+    <h1>Confirm your PIN</h1>
+    <p class="sub">Enter the 4 digits again</p>
+
+    <div class="pin">
+      <ion-input #c1 type="password" maxlength="1" inputmode="numeric" (ionInput)="cStep(c2,0)"></ion-input>
+      <ion-input #c2 type="password" maxlength="1" inputmode="numeric" (ionInput)="cStep(c3,1)"></ion-input>
+      <ion-input #c3 type="password" maxlength="1" inputmode="numeric" (ionInput)="cStep(c4,2)"></ion-input>
+      <ion-input #c4 type="password" maxlength="1" inputmode="numeric" (ionInput)="confirmPin()"></ion-input>
+    </div>
+
+    <div class="actions stick">
+      <ion-button class="primary" [disabled]="pinConfirm.length<4" (click)="finish()">Continue</ion-button>
+    </div>
+  </section>
+
+
+
+</ion-content>

@@ -1,0 +1,85 @@
+:host {
+  --brand: #9F2C00;
+  --brand-press: #832402;
+  --text: #111827;
+  --muted: #6b7280;
+}
+
+.login { --background: #fff; }
+
+.header {
+  text-align: center;
+  margin-top: 18px;
+  .logo { height: 34px; margin-bottom: 14px; }
+  h1 { margin: 0; font-weight: 800; color: var(--text); font-size: 22px; }
+  .sub { margin: 6px 0 18px; color: #8b9098; font-size: 13px; }
+}
+
+.form { max-width: 420px; margin: 0 auto; }
+
+/* Input fields with inline icons */
+.input {
+  --border-radius: 12px;
+  --highlight-color-focused: var(--brand);
+  --border-color: #e5e7eb;
+  margin-bottom: 8px;
+
+  ion-input {
+    font-size: 15px;
+  }
+
+  .input-icon {
+    color: #9aa3af;
+    font-size: 18px;
+  }
+
+  &.has-error {
+    --highlight-color-focused: #ef4444;
+    --border-color: #fecaca;
+  }
+}
+
+.err { color: #ef4444; font-size: 12px; margin: 2px 2px 6px; }
+
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 8px 2px 12px;
+  .remember { --inner-padding-end: 0; --padding-start: 0; }
+  ion-checkbox {
+    --checkbox-background-checked: var(--brand);
+    --border-color-checked: var(--brand);
+    --size: 18px;
+  }
+  .link { background: transparent; border: 0; color: var(--brand); font-weight: 600; }
+}
+
+.primary-btn {
+  --background: var(--brand);
+  --background-activated: var(--brand-press);
+  --color: #fff;
+  --border-radius: 14px;
+  --padding-top: 12px; --padding-bottom: 12px;
+
+  &[disabled] {
+    --background: #ecd8d1;
+    --color: #fff;
+  }
+}
+
+.divider {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 10px; color: #9aa3af; font-size: 12px; margin: 14px 0;
+  &::before, &::after { content: ""; height: 1px; background: #eef2f7; }
+}
+
+.google-btn {
+  --border-radius: 14px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px;
+  img { width: 18px; height: 18px; }
+  span { justify-self: center; color: var(--text); font-weight: 600; }
+}
+
+.bottom-cta {
+  text-align: center; color: #8b9098; font-size: 13px; margin-top: 16px;
+  .link { background: transparent; border: 0; color: var(--brand); font-weight: 700; margin-left: 4px; }
+}

@@ -1,0 +1,57 @@
+<ion-header collapse="fade">
+  <ion-toolbar class="borderless">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/more"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Security</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="security ion-padding">
+  <ion-list lines="none" class="group">
+    <ion-list-header>Account</ion-list-header>
+
+    <ion-item button detail class="row" (click)="go('/tabs/security/change-pin')">
+      <ion-icon name="key-outline" slot="start"></ion-icon>
+      <ion-label>Change PIN</ion-label>
+    </ion-item>
+
+    <ion-item button detail class="row" (click)="go('/tabs/security/change-password')">
+      <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+      <ion-label>Change Password</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list lines="none" class="group">
+    <ion-list-header>Sign-in & Protection</ion-list-header>
+
+    <ion-item class="row">
+      <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+      <ion-label>Two-factor Authentication</ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="twoFAEnabled"
+        (ionChange)="onToggle2FA($event.detail.checked)">
+      </ion-toggle>
+    </ion-item>
+
+    <ion-item class="row">
+      <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+      <ion-label>Biometric Authentication</ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="biometricsEnabled"
+        (ionChange)="onToggleBiometric($event.detail.checked)">
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-list lines="none" class="group">
+    <ion-list-header>Devices</ion-list-header>
+
+    <ion-item button detail class="row" (click)="go('/tabs/security/devices')">
+      <ion-icon name="phone-portrait-outline" slot="start"></ion-icon>
+      <ion-label>Trusted Devices</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

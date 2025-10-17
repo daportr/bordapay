@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="intro">
+  <!-- Top pager (segments) -->
+  <div class="pager">
+    <div class="seg" *ngFor="let _ of slides; let i = index" [class.done]="i < active" [class.active]="i === active">
+    </div>
+  </div>
+
+  <!-- Swiper (full-bleed) -->
+  <swiper-container class="intro-swiper" pagination="true" slides-per-view="1" space-between="0"
+    (slidechange)="onSlideChange($event)">
+    <swiper-slide *ngFor="let s of slides">
+      <div class="slide">
+        <img [src]="s.img" alt="" class="bg" />
+        <div class="gradient"></div>
+
+        <!-- Top-right Skip -->
+        <div class="topbar">
+          <ion-button size="small" fill="clear" class="skip" (click)="skip()">Skip</ion-button>
+        </div>
+
+        <!-- Bottom content -->
+        <!-- Bottom content -->
+        <div class="bottom">
+          <div class="content">
+            <h1>{{ s.title }}</h1>
+            <p>{{ s.sub }}</p>
+
+            <!-- CTA container to lock width + center -->
+            <div class="cta">
+              <div class="go" [style.--progress.%]="goVal">
+                <div class="left-icon">
+                  <ion-icon name="chevron-forward-outline"></ion-icon>
+                </div>
+                <ion-range [value]="goVal" min="0" max="100" pin="false" [snaps]="false" (ionFocus)="onStartDrag()"
+                  (ionBlur)="onEndDrag()" (ionInput)="onGoInput($event)">
+                </ion-range>
+                <span class="label">Slide to get started</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</ion-content>

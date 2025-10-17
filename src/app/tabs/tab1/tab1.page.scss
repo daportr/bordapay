@@ -1,150 +1,470 @@
-/* Wallet card */
-.wallet-card {
-  margin: 16px;
-  border-radius: var(--bordapay-card-radius, 16px);
-  background: linear-gradient(180deg, #0a64ff, #2a7bff);
-  color: #fff;
-  box-shadow: var(--bordapay-card-shadow, 0 4px 14px rgba(10, 100, 255, 0.18));
-
-  ion-card-content {
-    padding: 16px;
-  }
-
-  .label { opacity: .9; font-size: 14px; }
-  .amount { font-size: 36px; font-weight: 800; margin: 6px 0 12px; letter-spacing: .2px; }
-
-  .fx-chip{
-    display:inline-flex; align-items:center; gap:8px;
-    background: rgba(255,255,255,.14);
-    padding:8px 10px; border-radius:12px;
-    img{ width:20px; height:14px; border-radius:2px; }
-  }
+:host {
+  --brand: #9f2c00;           /* main orange */
+  --brand-deep: #9d3e24;
+  --brand-light: #d75f3a;
+  --on-brand: #fff;
+  z-index: 2;
 }
 
-/* Primary actions */
-.actions {
-  .fund-send-row {
-    display: flex;
-    gap: 12px;
-    margin: 0 16px 12px;
+// :host {
+//   /* === OPTION 1: Blue Theme === */
+//   // --brand: #2563eb;          /* modern blue */
+//   // --brand-deep: #1e40af;     /* deep navy */
+//   // --brand-light: #3b82f6;    /* lighter sky blue */
+//   // --on-brand: #ffffff;
 
-    ion-button.action-btn {
-      --background: #fff;
-      --border-color: #d1d5db; /* gray-300 */
-      --color: #111827;        /* gray-900 */
-      --border-width: 1px;
-      --border-radius: 14px;
-      --padding-top: 14px;
-      --padding-bottom: 14px;
-      height: 56px;
-      flex: 1;
-    }
-    
-  }
-  .action-row {
-    display: flex;
-    gap: 12px;
-    margin: 0 0px 12px;
+//   /* === OPTION 2: Mild Green Theme === */
+//    --brand: #10b981;      /* green base */
+//   --brand-deep: #047857;  /* deep green */
+//    --brand-light: #34d399; /*light green */
+//   --on-brand: #ffffff; 
 
-    ion-button.action-btn {
-      --background: #fff;
-      --border-color: #d1d5db; /* gray-300 */
-      --color: #111827;        /* gray-900 */
-      --border-width: 1px;
-      --border-radius: 14px;
-      --padding-top: 14px;
-      --padding-bottom: 14px;
-      height: 56px;
-      flex: 1;
-    }
-    
-  }
+//   /* === OPTION 3: Orange Theme (current) === */
+//   /* --brand: #b6482a;       main orange */
+//   /* --brand-deep: #9d3e24;  deeper orange/brown */
+//   /* --brand-light: #d75f3a; lighter orange */
+//   /* --on-brand: #ffffff; */
+// }
 
-  ion-button.full-width {
-    margin: 0 16px;
+// :host {
+//   --brand: #1f2937;        /* charcoal grey */
+//   --brand-deep: #111827;   /* near-black */
+//   --brand-light: #374151;  /* softer grey */
+//   --accent: #f97316;       /* vibrant orange highlight */
+//   --on-brand: #ffffff;     /* text/icons on brand */
+//   --surface: #f9fafb;      /* off-white background */
+//   --text: #111827;         /* dark grey text */
+// }
+
+
+
+
+
+ion-content.home {
+  --background: #f7f7f9;
+}
+
+/* ===== HERO (orange) ===== */
+.hero {
+  position: relative;
+  padding: 14px 16px 40px;
+  background: 
+    linear-gradient(0deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), /* dark overlay */
+    linear-gradient(0deg, #9F2C00, #9f2c00);                        /* base color */
+  color: var(--on-brand);
+  overflow: hidden;
+  z-index: 1;
+  padding-bottom: 24px;
+}
+
+
+/* soft bubbles */
+.bg-decor .dot {
+  position: absolute; border-radius: 50%; opacity: .15; background: #fff;
+}
+.d1 { width: 160px; height: 160px; top: -40px; left: -40px; }
+.d2 { width: 120px; height: 120px; top: 20px; right: -40px; }
+.d3 { width: 90px; height: 90px; top: 140px; left: 20px; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+  .left { display: flex; align-items: center; gap: 10px; }
+  .right ion-button { --color: var(--on-brand); }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .hello { font-weight: 700; }
+}
+
+.balance {
+  .label { opacity: .9; font-size: 13px; }
+  .amount { font-size: 28px; font-weight: 400; margin: 6px 0 10px; }
+}
+
+.hero-actions {
+  display: flex; gap: 10px; margin: 6px 0 10px;
+  .pill {
     --background: #fff;
-    --border-color: #d1d5db;
-    --color: #111827;
-    --border-width: 1px;
-    --border-radius: 14px;
-    --padding-top: 14px;
-    --padding-bottom: 14px;
-    height: 56px;
-    width: 100%;
+    --color: var(--brand-deep);
+    --border-radius: 999px;
+    --padding-top: 8px; --padding-bottom: 8px;
+    --padding-start: 14px; --padding-end: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.12);
+    width: 47%;
+  }
+}
+/* Center the balance block + actions */
+.balance {
+  text-align: center;                 /* center label + amount */
+  display: grid;
+  justify-items: center;              /* center child elements horizontally */
+  gap: 11px;
+  padding: 10px;                           /* tidy spacing between rows */
+}
+
+.balance .amount {
+  font-size: 32px;                    /* a bit larger looks nicer when centered */
+  line-height: 1.1;
+}
+
+.hero-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;            /* ⬅ center the two buttons */
+  gap: 10px;
+  flex-wrap: wrap;                    /* wrap on small screens */
+  margin-top: 4px;
+
+  .pill {
+    --border-radius: 999px;
+    min-width: 140px;                 /* gives both pills equal presence */
+    justify-content: center;          /* center label inside button */
   }
 }
 
-/* Quick grid */
-.grid ion-grid {
-  padding: 0 8px;
-
-  ion-col {
-    display: flex;
-    justify-content: center;
-  }
-
-  .quick {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: 1px solid #e5e7eb;        /* gray-200 */
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    display: grid;
-    place-items: center;
-    gap: 8px;
-    color: #111827;
-
-    ion-icon { font-size: 22px; }
-    span { font-size: 12px; }
-  }
-}
-
-/* Section header */
-.section {
-  padding-top: 8px;
-  .section-head {
-    padding: 0 16px 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    h2 { font-size: 16px; font-weight: 700; color: #111827; }
-    ion-button { --padding-start: 0; --padding-end: 0; }
-  }
-}
-
-/* Skeleton list */
-ion-list { background: transparent; }
-
-.skeleton {
-  --background: #fff;
-  margin: 8px 16px;
-  border: 1px solid #eee;
+.rates-card {
+  margin: 12px auto 0;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(2px);
+  color: var(--on-brand);
   border-radius: 16px;
   padding: 12px;
-  display: flex;
-  gap: 12px;
+  max-width: 520px;
+  width: 100%;
+  z-index: 3;
 
-  .skeleton-avatar {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(90deg, #f1f5f9 25%, #e5e7eb 37%, #f1f5f9 63%);
-    background-size: 400% 100%;
-    animation: shimmer 1.6s infinite;
+  /* two columns, gap between; items align to top */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: start;
+
+  .col .title {
+    font-weight: 400;
+    margin-bottom: 4px;
+    text-align: left
   }
-  .skeleton-lines {
-    flex: 1;
-    .line {
-      height: 10px; border-radius: 8px;
-      background: linear-gradient(90deg, #f1f5f9 25%, #e5e7eb 37%, #f1f5f9 63%);
-      background-size: 400% 100%;
-      animation: shimmer 1.6s infinite;
-      &.long { width: 60%; margin-bottom: 8px; }
-      &.short { width: 35%; }
-    }
+
+  /* left column content */
+  .left .pair {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: left
+  }
+  .left .time {
+    font-size: 12px;
+    opacity: .9;
+    margin-top: 2px;
+    text-align: left
+  }
+
+  /* right column content */
+  .right ion-select {
+    --placeholder-color: #fff;
+    color: #fff;
+    min-width: 96px;
+    text-align: right;
+  }
+  ion-select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    flex-shrink: 0;
   }
 }
-@keyframes shimmer { 0%{background-position:100% 0} 100%{background-position:0 0} }
 
+
+
+
+  
+  
+}
+/* Trigger button in the rates card */
+.cmp-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  margin-right: -32px;
+}
+
+.cmp-trigger .flag {
+  width: 20px; height: 14px; border-radius: 2px; object-fit: cover;
+}
+
+/* Popover list */
+.cmp-popover {
+  --background: #fff;
+}
+
+.cmp-popover ion-item {
+  --background: transparent;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.cmp-popover .flag {
+  width: 22px; height: 16px; border-radius: 2px; object-fit: cover; flex-shrink: 0;
+}
+
+.cmp-popover ion-label .code { font-weight: 700; color: #111827; }
+.cmp-popover ion-label .sub  { font-size: 12px; color: #6b7280; }
+
+/* Size the popover nicely */
+ion-popover::part(content) {
+  width: 320px;              /* tweak to taste */
+  max-width: 90vw;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+/* Popover surface */
+.cmp-popover {
+  --background: #fff;
+}
+
+/* Row layout */
+.cmp-popover ion-item {
+  --background: transparent;
+  --inner-padding-start: 12px;   /* left padding inside row */
+  --inner-padding-end: 12px;     /* right padding */
+  --padding-start: 0;            /* remove outer padding */
+  --min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* ensure the inner wrapper stretches full width */
+  width: 100%;
+}
+
+/* Make the text block take the remaining space */
+.cmp-popover ion-item ion-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;               /* pushes the flag to the right edge */
+  min-width: 0;                 /* prevent overflow */
+}
+
+/* Text styles */
+.cmp-popover .code {
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.1;
+}
+.cmp-popover .sub {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flag on the right */
+.cmp-popover .rate-flag {
+  width: 22px;
+  height: 16px;
+  border-radius: 2px;
+  object-fit: cover;
+  flex: 0 0 auto;               /* fixed size; no stretching */
+  margin-left: 8px;             /* subtle gap from text */
+  box-shadow: 0 0 0 1px #e5e7eb inset; /* crisp edge */
+}
+
+/* Touch feedback (optional) */
+.cmp-popover ion-item:hover {
+  background: #f9fafb;
+}
+
+/* Narrower popover */
+ion-popover::part(content) {
+  width: 260px;            /* reduced width */
+  max-width: 90vw;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  overflow: hidden;        /* keep inner corners clean */
+}
+
+/* Popover surface */
+.cmp-popover { --background: #fff; }
+
+/* Sticky search at top */
+.cmp-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  --background: #fff;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* Scrollable list area */
+.cmp-list {
+  max-height: 340px;
+  overflow: auto;
+}
+
+/* Row layout */
+.cmp-popover ion-item {
+  --background: transparent;
+  --inner-padding-start: 12px;
+  --inner-padding-end: 12px;
+  --padding-start: 0;
+  --min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cmp-popover ion-item ion-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cmp-popover .code { font-weight: 700; color: #111827; line-height: 1.1; }
+.cmp-popover .sub  { font-size: 12px; color: #6b7280; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.cmp-popover .rate-flag {
+  width: 22px; height: 16px;
+  border-radius: 2px; object-fit: cover; flex: 0 0 auto;
+  margin-left: 8px; box-shadow: 0 0 0 1px #e5e7eb inset;
+}
+
+/* Empty state */
+.cmp-empty {
+  padding: 12px; text-align: center; color: #6b7280; font-size: 13px;
+}
+
+
+/* hint spans both columns */
+.pull-hint {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12px;
+    opacity: .9;
+    margin-top: 2px;
+    padding: 10px;
+  }
+
+/* Stack columns on very small screens */
+@media (max-width: 380px) {
+  .rates-card {
+    grid-template-columns: 1fr;
+    .right { justify-self: start; }
+  }
+}
+
+/* ===== LOWER PART PANEL ===== */
+.lower-part {
+  position: relative;
+  z-index: 1;                       /* sit above the hero, not behind */
+  margin-top: -22px;                /* pull up to overlap the hero a bit */
+  /* You can fine-tune this value (e.g. -26px) to show more/less of the curve */
+
+  /* Background panel with curved top corners */
+  background: var(--surface, #f7f7f9);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);  /* soft lift from hero edge */
+}
+
+/* Inner padding so children don’t touch the rounded corners */
+.lower-part .panel {
+  padding: 14px 12px 20px;
+}
+
+/* Optional: a little top “handle” hint */
+.lower-part::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.12);
+  opacity: .35;
+}
+
+/* Quick actions breathing room inside the panel */
+.quick-area {
+  margin-top: 8px;
+  padding: 0 4px;  /* was 0 12px; inner panel already provides padding */
+}
+
+/* Optional: space between blocks */
+.section { margin-top: 6px; }
+
+
+/* ===== QUICK ACTIONS ===== */
+// .quick-area {
+//   // margin-top: -70px;   /* pull up over hero curve */
+//   padding: 0 12px;
+// }
+
+.qa-row {
+  justify-content: space-between;
+  text-align: center;
+}
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  button {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #f0e3df;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    display: grid;
+    place-items: center;
+    color: var(--brand-deep);
+  }
+
+  ion-icon {
+    font-size: 32px;
+  }
+
+  span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b3a2c;
+  }
+}
+
+
+/* ===== SECTION: Recent tx ===== */
+.section {
+  padding: 8px 0 16px;
+}
+
+.section-head {
+  padding: 6px 16px 4px; display: flex; align-items: center; justify-content: space-between;
+  h2 { margin: 0; font-size: 16px; font-weight: 800; color: #111827; }
+  ion-button { --padding-start: 6px; --padding-end: 6px; --color: #9a9faa; }
+}
+
+ion-list { background: transparent; padding: 0 8px; }
 
 

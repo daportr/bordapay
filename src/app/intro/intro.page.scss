@@ -1,0 +1,209 @@
+/* Brand */
+:host {
+  --brand: #9F2C00;
+  --on-brand: #ffffff;
+}
+
+.intro { --background: #000; }
+
+/* Fill slide area */
+.intro-swiper, .slide {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background image */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.98) contrast(1.03);
+}
+
+/* Softer overlay */
+.gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.00) 36%),
+    linear-gradient(0deg, rgba(0,0,0,0.40), rgba(0,0,0,0.40));
+  pointer-events: none;
+}
+
+/* Skip chip */
+.topbar {
+  position: absolute;
+  top: env(safe-area-inset-top, 12px);
+  right: 12px;
+}
+.skip {
+  --color: #fff;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --border-radius: 999px;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(3px);
+}
+
+/* Bottom content block – centered, consistent width */
+.bottom {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 16px) + 16px);
+  padding: 0 18px;
+  color: #fff;
+
+  .content {
+    width: 100%;
+    max-width: 560px;      /* keep things tidy on tablets */
+    margin: 0 auto;        /* center horizontally */
+    text-align: center;
+  }
+}
+
+/* Headline + copy */
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: .2px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+p {
+  margin: 0 16px 16px;     /* slight side breathing room */
+  color: #e5e7eb;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* === SLIDE CONTROL (single, non-duplicated) === */
+.go {
+  position: relative;
+  height: 48px;                    /* ergonomic touch height */
+  border-radius: 24px;
+  background: rgba(21,21,21,0.88);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+  padding: 0 14px 0 54px;          /* room for left icon */
+  overflow: hidden;
+  margin: 0 8px;                   /* align with paragraph left/right */
+}
+
+/* Progress glow (driven by --progress from template) */
+.go::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: calc(var(--progress, 0) * 1%); /* 0..100 */
+  background: rgba(255,255,255,.15);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Left icon – doesn’t block touches */
+.left-icon {
+  position: absolute;
+  left: 8px; top: 50%;
+  transform: translateY(-50%);
+  width: 30px; height: 30px;
+  border-radius: 999px;
+  display: grid; place-items: center;
+  background: #fff;
+  color: var(--brand);
+  pointer-events: none;
+}
+
+/* Range on top, smooth drag */
+ion-range {
+  position: absolute; inset: 0;
+  z-index: 2;
+
+  --bar-height: 6px;
+  --bar-background: rgba(255,255,255,.14);
+  --bar-background-active: rgba(255,255,255,.28);
+
+  --knob-size: 40px;
+  --knob-background: var(--brand);
+  --knob-box-shadow: 0 4px 16px rgba(0,0,0,.35);
+
+  --pin-background: transparent;
+  --pin-color: transparent;
+}
+
+/* Centered label, non-interactive */
+.go .label {
+  position: absolute;
+  left: 0; right: 0;
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Pagination dots */
+:host ::ng-deep .swiper-pagination-bullets {
+  bottom: calc(env(safe-area-inset-bottom, 16px) + 84px) !important;
+}
+:host ::ng-deep .swiper-pagination-bullet {
+  background: rgba(255,255,255,.55);
+  opacity: 1;
+}
+:host ::ng-deep .swiper-pagination-bullet-active {
+  background: #fff;
+}
+
+/* Small screens: reduce max width for tighter focus */
+@media (max-width: 380px) {
+  .bottom .content { max-width: 320px; }
+}
+
+/* ===== Top segmented pager ===== */
+.pager {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 12px) + 8px);
+  left: 12px; right: 12px;
+  z-index: 5;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  pointer-events: none; /* don’t block swipes */
+}
+
+.pager .seg {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.28);
+  overflow: hidden;
+  position: relative;
+}
+
+.pager .seg::after {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0%;
+  background: #fff;
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+/* Completed segments are full */
+.pager .seg.done::after { width: 100%; }
+
+/* Active segment is full + brighter base */
+.pager .seg.active { background: rgba(255,255,255,.4); }
+.pager .seg.active::after { width: 100%; }
+
+/* Optional: darker BG under bright images */
+@supports (backdrop-filter: blur(2px)) {
+  .pager {
+    backdrop-filter: blur(2px);
+  }
+}

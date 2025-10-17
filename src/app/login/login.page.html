@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true" class="login ion-padding">
+  <!-- Header -->
+  <div class="header">
+    <img src="assets/logo.svg" alt="BordaPay" class="logo" />
+    <h1>Sign in to BordaPay</h1>
+    <p class="sub">Move Money across Africa</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="login()" class="form">
+
+    <!-- Email -->
+    <ion-item fill="outline" class="input"
+              [class.has-error]="hasErr('identifier','required') || hasErr('identifier','minlength')">
+      <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+      <ion-input
+        formControlName="identifier"
+        inputmode="email"
+        autocomplete="username"
+        placeholder="akintunde@gmail.com">
+      </ion-input>
+    </ion-item>
+    <div class="err" *ngIf="hasErr('identifier','required')">Required</div>
+    <div class="err" *ngIf="hasErr('identifier','minlength')">Too short</div>
+
+    <!-- Password -->
+    <ion-item fill="outline" class="input"
+              [class.has-error]="hasErr('password','required') || hasErr('password','minlength')">
+      <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+      <ion-input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        autocomplete="current-password"
+        maxlength="64"
+        placeholder="Enter your password">
+      </ion-input>
+      <ion-button fill="clear" slot="end" (click)="toggleShowPassword()" type="button" aria-label="Toggle password">
+        <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <div class="err" *ngIf="hasErr('password','required')">Required</div>
+    <div class="err" *ngIf="hasErr('password','minlength')">Minimum 4 characters</div>
+
+    <!-- Remember + Forgot -->
+    <div class="row">
+      <ion-item lines="none" class="remember">
+        <ion-checkbox formControlName="remember" justify="start">Remember me</ion-checkbox>
+      </ion-item>
+      <button type="button" class="link" (click)="forgotPassword()">Forgot Password?</button>
+    </div>
+
+    <!-- Sign in -->
+    <ion-button class="primary-btn"
+                expand="block"
+                type="submit"
+                [disabled]="form.invalid || loading">
+      {{ loading ? 'Signing in…' : 'Sign In' }}
+    </ion-button>
+
+    <!-- Divider -->
+    <div class="divider"><span>Or</span></div>
+
+    <!-- Google -->
+    <ion-button expand="block" fill="outline" type="button" (click)="signInWithGoogle()" class="google-btn">
+      <img src="assets/brands/google.svg" alt="" aria-hidden="true" />
+      <span>Sign In with Google</span>
+    </ion-button>
+
+    <!-- Bottom link -->
+    <div class="bottom-cta">
+      Don’t have an account?
+      <button type="button" class="link" (click)="goCreateAccount()">Sign Up</button>
+    </div>
+  </form>
+  version 1.0.2
+</ion-content>

@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Rates</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Controls -->
+  <div class="controls ion-padding">
+    <ion-item class="field" fill="outline">
+      <ion-label position="stacked">Base currency</ion-label>
+      <ion-select [(ngModel)]="base" (ionChange)="onChangeBase()" interface="popover">
+        <!-- popular first -->
+        <ion-select-option value="NGN">NGN</ion-select-option>
+        <ion-select-option value="GHS">GHS</ion-select-option>
+        <ion-select-option value="KES">KES</ion-select-option>
+        <ion-select-option value="RWF">RWF</ion-select-option>
+        <ion-select-option value="ZAR">ZAR</ion-select-option>
+        <ion-select-option value="XOF">XOF</ion-select-option>
+        <ion-select-option value="XAF">XAF</ion-select-option>
+        <!-- extend as you like -->
+      </ion-select>
+    </ion-item>
+
+    <ion-item class="field" fill="outline">
+      <ion-label position="stacked">Amount</ion-label>
+      <ion-input type="number" inputmode="decimal" [(ngModel)]="amount" (ionInput)="onChangeAmount()"></ion-input>
+    </ion-item>
+
+    <ion-searchbar class="search" [(ngModel)]="q" placeholder="Search country or currency" show-clear-button="focus"></ion-searchbar>
+  </div>
+
+  <!-- List -->
+  <ion-list lines="none" *ngIf="!loading">
+    <ion-item class="rate-row" *ngFor="let a of countries">
+      <div class="left">
+        <img class="flag" [src]="flagSrc(a.code2)" [alt]="a.code2" />
+        <div class="meta">
+          <div class="name">{{ a.country }}</div>
+          <div class="ccy">{{ base }} → {{ a.currency }}</div>
+        </div>
+      </div>
+      <div class="val">
+        {{ rate.fmt(valueFor(a.currency), a.currency) }}
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <!-- Spotlight majors -->
+  <div class="majors ion-padding">
+    <div class="head">Also popular</div>
+    <div class="grid">
+      <div class="card" *ngFor="let m of majors">
+        <div class="title">{{ base }} → {{ m }}</div>
+        <div class="value">{{ rate.fmt(valueFor(m), m) }}</div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

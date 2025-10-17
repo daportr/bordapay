@@ -1,0 +1,41 @@
+.about {
+  --background: #f7f7f9;
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  margin: 12px 0 6px;
+
+  .logo { height: 40px; margin-bottom: 6px; }
+  h1 { margin: 0; font-weight: 800; color: #111827; }
+  .version { color: #6b7280; font-size: 12px; margin-top: 2px; }
+}
+
+.card {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(16,24,40,.06);
+  margin-bottom: 12px;
+}
+
+.list {
+  margin-top: 10px;
+
+  ion-list-header {
+    font-weight: 800; color: #111827; font-size: 13px; opacity: .9;
+    padding-left: 0;
+  }
+  ion-item {
+    --border-radius: 12px;
+    margin: 4px 0;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+}
+
+.foot {
+  text-align: center;
+  color: #9aa3af;
+  font-size: 12px;
+  margin: 16px 0 8px;
+}

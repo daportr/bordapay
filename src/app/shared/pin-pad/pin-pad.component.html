@@ -1,0 +1,62 @@
+<ion-content fullscreen class="pin-screen">
+  <!-- Header back (optional) -->
+  <div class="header" *ngIf="showHeaderBack">
+    <button class="back-btn" (click)="back.emit()">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+      <span>Back</span>
+    </button>
+  </div>
+
+  <!-- Top pill (four dots) -->
+  <div class="pill-dots">
+    <span class="dot" *ngFor="let _ of boxes; let i = index"
+          [class.on]="i < pin.length">•</span>
+  </div>
+
+  <h1 class="title">{{ title }}</h1>
+  <p class="sub">{{ subtitle }}</p>
+
+  <!-- Boxes row -->
+  <div class="boxes">
+    <div class="box" *ngFor="let b of boxes; let i = index">
+      <ng-container *ngIf="b !== null">
+        <span class="v">{{ masked ? '•' : b }}</span>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Keypad -->
+  <div class="pad">
+    <div class="row">
+      <button class="key" (click)="press('1')">1</button>
+      <button class="key" (click)="press('2')">2</button>
+      <button class="key" (click)="press('3')">3</button>
+    </div>
+    <div class="row">
+      <button class="key" (click)="press('4')">4</button>
+      <button class="key" (click)="press('5')">5</button>
+      <button class="key" (click)="press('6')">6</button>
+    </div>
+    <div class="row">
+      <button class="key" (click)="press('7')">7</button>
+      <button class="key" (click)="press('8')">8</button>
+      <button class="key" (click)="press('9')">9</button>
+    </div>
+    <div class="row">
+      <button class="key ghost" (click)="clear()"></button>
+      <button class="key" (click)="press('0')">0</button>
+      <button class="key backspace" (click)="backspace()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Continue -->
+  <div class="footer">
+    <ion-button expand="block" class="cta"
+                [disabled]="pin.length !== length"
+                (click)="onContinue()">
+      {{ continueText }}
+    </ion-button>
+  </div>
+</ion-content>

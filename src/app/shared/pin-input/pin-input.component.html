@@ -1,0 +1,9 @@
+<ion-input
+  *ngFor="let _ of boxes; let i = index"
+  class="box"
+  [type]="masked ? 'password' : 'tel'"
+  inputmode="numeric"
+  maxlength="1"
+  (ionInput)="onInput($event, i)"
+  (keydown)="onKey($event, i)">
+</ion-input>

@@ -1,0 +1,62 @@
+<ion-header collapse="fade">
+  <ion-toolbar class="borderless">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/more"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="editProfile()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile ion-padding">
+
+  <!-- Hero card -->
+  <div class="hero">
+    <img class="avatar" [src]="user.avatarUrl || 'assets/avatars/default.png'" alt="avatar" />
+    <div class="info">
+      <div class="name">{{ user.fullName }}</div>
+      <div class="email">{{ user.email }}</div>
+      <div class="tag" *ngIf="user.tag">{{ user.tag }}</div>
+    </div>
+  </div>
+
+  <!-- Details list -->
+  <ion-list lines="none" class="details">
+    <ion-item class="row">
+      <ion-icon name="call-outline" slot="start"></ion-icon>
+      <ion-label>
+        <div class="label">Phone</div>
+        <div class="value">{{ user.phone }}</div>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="row" *ngIf="user.dob">
+      <ion-icon name="calendar-outline" slot="start"></ion-icon>
+      <ion-label>
+        <div class="label">Date of Birth</div>
+        <div class="value">{{ dobPretty }}</div>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="row">
+      <ion-icon name="mail-outline" slot="start"></ion-icon>
+      <ion-label>
+        <div class="label">Email</div>
+        <div class="value">{{ user.email }}</div>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="row" *ngIf="user.tag">
+      <ion-icon name="at-outline" slot="start"></ion-icon>
+      <ion-label>
+        <div class="label">BordaPay Tag</div>
+        <div class="value">{{ user.tag }}</div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

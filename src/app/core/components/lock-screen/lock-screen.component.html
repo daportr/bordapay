@@ -1,0 +1,27 @@
+<ion-content [fullscreen]="true" class="lock">
+  <div class="panel">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="BordaPay" />
+    </div>
+    <h2>{{ title }}</h2>
+    <p class="sub">Session locked due to inactivity</p>
+
+    <ion-button expand="block" class="bio" (click)="tryBiometric()">
+      <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+      Unlock with biometrics
+    </ion-button>
+
+    <div class="sep">or</div>
+
+    <form [formGroup]="form" (ngSubmit)="$event.preventDefault()">
+      <ion-item fill="outline" class="input">
+        <ion-label position="stacked">Enter PIN</ion-label>
+        <ion-input type="password" inputmode="numeric" maxlength="6" formControlName="pin" placeholder="••••"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" [disabled]="form.invalid || processing" (click)="unlockWithPin()">
+        {{ processing ? 'Checking…' : 'Unlock' }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Send money</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="$event.preventDefault()">
+    <!-- From / To -->
+    <ion-card class="card">
+      <ion-card-content>
+        <div class="row">
+          <ion-item class="input" fill="outline">
+            <ion-label position="stacked">From country</ion-label>
+            <ion-select formControlName="fromCountry" (ionChange)="onFromCountryChange()">
+              <ion-select-option *ngFor="let c of countries" [value]="c.code2.toUpperCase()">
+                {{ c.name }} ({{ c.ccy }})
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item class="input" fill="outline">
+            <ion-label position="stacked">To country</ion-label>
+            <ion-select formControlName="toCountry" (ionChange)="onToCountryChange()">
+              <ion-select-option *ngFor="let c of countries" [value]="c.code2.toUpperCase()">
+                {{ c.name }} ({{ c.ccy }})
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <!-- Recipient account (phone with country code) -->
+        <ion-item class="input" fill="outline">
+          <ion-label position="stacked">Recipient phone (account number)</ion-label>
+          <ion-input formControlName="phone" placeholder="e.g. 78452344"></ion-input>
+        </ion-item>
+        <div class="hint">
+          Account = {{ dialCode(form.controls['toCountry'].value) }}{{ sanitizePhone(form.controls['phone'].value) }}
+        </div>
+
+
+        <!-- Amount -->
+        <ion-item class="input" fill="outline">
+          <ion-label position="stacked">Amount ({{ form.controls['fromCurrency'].value }})</ion-label>
+          <ion-input type="number" inputmode="decimal" formControlName="amount" placeholder="0.00"></ion-input>
+        </ion-item>
+
+        <ion-item class="input" fill="outline">
+          <ion-label position="stacked">Memo (optional)</ion-label>
+          <ion-input formControlName="memo" placeholder="What’s this for?"></ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Live breakdown -->
+    <ion-card class="card breakdown">
+      <ion-card-content>
+        <div class="line">
+          <span>Rate</span>
+          <span>
+            1 {{ form.controls['fromCurrency'].value }}
+            =
+            {{ rate.convertTo(form.controls['toCurrency'].value, 1) | number:'1.2-4' }}
+            {{ form.controls['toCurrency'].value }}
+          </span>
+        </div>
+        <div class="line">
+          <span>Convenience fee</span>
+          <span>{{ rate.fmt(feeAmount, form.controls['fromCurrency'].value) }}</span>
+        </div>
+        <div class="line total">
+          <span>Total debit</span>
+          <span>{{ rate.fmt(totalDebit, form.controls['fromCurrency'].value) }}</span>
+        </div>
+        <div class="receives">
+          Recipient receives
+          <strong>{{ rate.fmt(converted, form.controls['toCurrency'].value) }}</strong>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="actions">
+      <ion-button
+        type="button"
+        expand="block"
+        (click)="confirmAndSend()"
+        [disabled]="processing || form.invalid || !totalDebit">
+        {{ processing ? 'Sending…' : 'Send money' }}
+      </ion-button>
+    </div>
+  </form>
+
+  <!-- Example note for NG ➜ RW -->
+  <div class="fx-note ion-padding-start ion-padding-end">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    Sending from <b>Nigeria</b> to <b>Rwanda</b>? Account is the recipient’s phone:
+    <code>250{{ '78452344' }}</code> (country code + number).
+  </div>
+</ion-content>

@@ -1,0 +1,23 @@
+.lang-list {
+  .lang-item {
+    --background: #fff;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    border: 1px solid #eef2f7;
+    box-shadow: 0 1px 3px rgba(16,24,40,0.06);
+    padding-inline: 12px;
+
+    &.active {
+      border-color: #0a64ff33;
+      box-shadow: 0 0 0 3px #0a64ff1a;
+    }
+
+    .flag {
+      width: 28px; height: 20px;
+      border-radius: 3px; overflow: hidden; margin-right: 12px;
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    ion-label { font-weight: 600; color: #111827; }
+  }
+}

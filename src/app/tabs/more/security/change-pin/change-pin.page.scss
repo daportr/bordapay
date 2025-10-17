@@ -1,0 +1,16 @@
+:host { --brand:#9F2C00; }
+.borderless { --border-width: 0; }
+.page { --background:#f7f7f9; }
+
+.group { background: transparent; padding: 0; }
+
+ion-list-header {
+  margin: 8px 4px 6px;
+  color: #6b7280;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.primary { --border-radius: 14px; margin-top: 10px; }

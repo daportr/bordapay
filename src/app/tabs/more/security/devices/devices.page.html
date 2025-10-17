@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/security"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Devices</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding devices">
+  <!-- CURRENT -->
+  <ion-card class="current">
+    <ion-card-header>
+      <ion-card-title>This device</ion-card-title>
+      <ion-card-subtitle>Active now</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="row">
+        <ion-icon [name]="iconFor(currentDevice)" class="dev-ico"></ion-icon>
+        <div class="meta">
+          <div class="name">
+            {{ currentDevice?.name }}
+            <ion-badge color="success" *ngIf="currentDevice?.trusted">Trusted</ion-badge>
+          </div>
+          <div class="sub">
+            {{ currentDevice?.platform }}
+            <ng-container *ngIf="currentDevice?.browser"> • {{ currentDevice?.browser }}</ng-container>
+            <ng-container *ngIf="currentDevice?.location"> • {{ currentDevice?.location }}</ng-container>
+            <ng-container *ngIf="currentDevice?.ip"> • {{ currentDevice?.ip }}</ng-container>
+          </div>
+        </div>
+      </div>
+
+      <ion-item lines="none" class="toggle-line">
+        <ion-label>Trust this device</ion-label>
+        <ion-toggle [checked]="currentDevice?.trusted" (ionChange)="toggleTrusted(currentDevice)"></ion-toggle>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- OTHERS -->
+  <div class="section-head">Other devices</div>
+  <ion-list lines="none">
+    <ion-item-sliding *ngFor="let d of otherDevices">
+      <ion-item class="dev">
+        <ion-icon slot="start" [name]="iconFor(d)" class="dev-ico"></ion-icon>
+        <ion-label>
+          <div class="name">
+            {{ d.name }}
+            <ion-badge color="medium" *ngIf="d.trusted">Trusted</ion-badge>
+          </div>
+          <div class="sub">
+            {{ d.platform }}
+            <ng-container *ngIf="d.browser"> • {{ d.browser }}</ng-container>
+            <ng-container *ngIf="d.location"> • {{ d.location }}</ng-container>
+            <ng-container *ngIf="d.ip"> • {{ d.ip }}</ng-container>
+            • Last active {{ d.lastActive | date:'MMM d, y, h:mm a' }}
+          </div>
+        </ion-label>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" (click)="rename(d)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" (click)="toggleTrusted(d)">
+            <ion-icon [name]="d.trusted ? 'shield-checkmark-outline' : 'shield-outline'"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" (click)="revoke(d)">
+            <ion-icon name="log-out-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="warning" (click)="rename(d)">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="revoke(d)">
+          <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div class="actions">
+    <ion-button expand="block" fill="outline" color="danger" (click)="signOutOthers()">
+      Sign out of other devices
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+     <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/more"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Footprint</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="clearAll()">Clear</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list lines="none" *ngIf="!loading && items.length; else empty">
+    <ion-item class="fp-item" *ngFor="let it of items">
+      <div class="flag">
+        <img [src]="flagSrc(it.code)" [alt]="it.code" />
+      </div>
+      <ion-label>
+        <div class="name">{{ it.name }}</div>
+        <div class="meta">
+          {{ it.count }} event{{ it.count > 1 ? 's' : '' }} •
+          last {{ it.lastAt | date:'mediumDate' }}
+        </div>
+      </ion-label>
+      <div class="counts">
+        <div class="pill">Tx: {{ it.types.transaction || 0 }}</div>
+        <div class="pill">Visit: {{ it.types.visit || 0 }}</div>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #empty>
+    <div class="empty ion-padding">
+      <div class="icon">🧭</div>
+      <div class="title">No footprints yet</div>
+      <div class="sub">We’ll record countries when you transact or mark a visit.</div>
+    </div>
+  </ng-template>
+</ion-content>

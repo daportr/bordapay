@@ -1,0 +1,33 @@
+ion-list { background: transparent; }
+
+.fp-item {
+  --background: #fff;
+  margin: 10px 12px;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(16,24,40,.06);
+  padding-inline: 12px;
+
+  .flag {
+    width: 32px; height: 22px; border-radius: 3px; overflow: hidden; margin-right: 12px;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  ion-label { margin-right: 8px; }
+  .name { font-weight: 800; color: #111827; }
+  .meta { font-size: 12px; color: #6b7280; }
+
+  .counts {
+    display: flex; gap: 6px; align-items: center;
+    .pill {
+      padding: 4px 8px; font-size: 11px; border-radius: 999px;
+      background: #f5f7fb; color: #111827; border: 1px solid #e5e7eb;
+    }
+  }
+}
+
+.empty {
+  text-align: center; color: #6b7280;
+  .icon { font-size: 36px; margin-bottom: 8px; }
+  .title { color: #111827; font-weight: 700; margin-bottom: 4px; }
+  .sub { font-size: 13px; }
+}
